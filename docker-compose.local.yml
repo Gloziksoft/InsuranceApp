@@ -1,5 +1,6 @@
 services:
   db:
+    container_name: insurance-db
     image: mariadb:11.8
     ports:
       - "${DB_PORT}:3306"
@@ -11,6 +12,7 @@ services:
       - ./db-init-scripts:/docker-entrypoint-initdb.d:ro
 
   phpmyadmin:
+    container_name: insurance-phpmyadmin
     image: phpmyadmin:latest
     ports:
       - "8081:80"

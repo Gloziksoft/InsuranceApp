@@ -1,6 +1,7 @@
 
 services:
   db:
+    container_name: insurance-db
     image: ghcr.io/gloziksoft/insurance-db:prod
     restart: always
     env_file:
@@ -15,6 +16,7 @@ services:
       - insurance_network
 
   phpmyadmin:
+    container_name: insurance-phpmyadmin
     image: phpmyadmin:latest
     restart: always
     ports:
@@ -28,6 +30,7 @@ services:
       - insurance_network
 
   app:
+    container_name: insurance-app
     image: ghcr.io/gloziksoft/insurance-app:prod
     restart: always
     ports:
@@ -50,6 +53,7 @@ services:
       - insurance_network
 
   cadvisor:
+    container_name: insurance-cadvisor
     image: gcr.io/cadvisor/cadvisor:v0.49.1
     restart: unless-stopped
     ports:
